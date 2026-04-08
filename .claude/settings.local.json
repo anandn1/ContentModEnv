@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:ollama.com)",
+      "WebSearch",
+      "Bash(curl -s http://localhost:11434/api/ps)",
+      "Bash(uv run:*)",
+      "Bash(curl -s http://localhost:8000/health)",
+      "Bash(API_BASE_URL=\"http://localhost:11434/v1\" MODEL_NAME=\"llama3.1:8b\" HF_TOKEN=\"ollama\" ENV_BASE_URL=\"http://localhost:8000\" uv run:*)"
+    ]
+  }
+}
