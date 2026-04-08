@@ -1,0 +1,44 @@
+name: content_mod_env
+version: "0.1.0"
+description: "Content moderation environment for training LLM agents to classify policy violations"
+author: "anandn1"
+tags:
+  - openenv
+  - content-moderation
+  - trust-safety
+  - policy-classification
+  - agent-training
+entry_point: "content_mod_env.server.app:app"
+tasks:
+  - id: "easy_clear_cut"
+    description: "Clear-cut single-rule violation detection"
+    difficulty: "easy"
+    max_steps: 1
+  - id: "medium_edge_cases"
+    description: "Multi-policy edge cases with contextual ambiguity"
+    difficulty: "medium"
+    max_steps: 2
+  - id: "hard_adversarial"
+    description: "Adversarial and borderline content with evasion techniques"
+    difficulty: "hard"
+    max_steps: 3
+action_schema:
+  decision:
+    type: string
+    enum: ["violation", "no_violation", "borderline"]
+  violated_rules:
+    type: array
+    items:
+      type: string
+  severity:
+    type: string
+    enum: ["none", "low", "medium", "high"]
+  reasoning:
+    type: string
+  recommended_action:
+    type: string
+    enum: ["approve", "remove", "restrict", "escalate"]
+  confidence:
+    type: number
+    minimum: 0.0
+    maximum: 1.0
