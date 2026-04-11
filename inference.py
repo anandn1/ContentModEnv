@@ -21,7 +21,10 @@ import re
 from typing import Optional
 
 from openai import OpenAI
-from openenv.core import GenericEnvClient
+try:
+    from openenv.core import GenericEnvClient
+except ImportError:
+    from openenv_core import GenericEnvClient  # openenv-core package
 
 # ─── Environment config ────────────────────────────────────────────────────────
 
