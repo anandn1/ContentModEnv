@@ -1,0 +1,10 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+pyvenv.cfg
+content_mod_env/bin/
+content_mod_env/lib/
+content_mod_env/lib64/
+content_mod_env/include/
+content_mod_env/share/

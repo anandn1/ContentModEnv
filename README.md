@@ -34,3 +34,11 @@ An OpenEnv RL environment for content moderation. An agent receives user-generat
 | `easy_clear_cut` | Easy | 1 |
 | `medium_edge_cases` | Medium | 2 |
 | `hard_adversarial` | Hard | 3 |
+
+## Configuration
+
+Copy `.env.example` to `.env` and fill in the values you need. `inference.py` reads the LLM endpoint and token. `baseline.py` uses OpenAI when `OPENAI_API_KEY` is set and falls back to a local Ollama server otherwise.
+
+## License
+
+MIT
